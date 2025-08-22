@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MYORGANIC – Soluciones de medición y análisis</title>
+  <meta name="description" content="Medición y análisis técnico para grupos generadores e instalaciones: vibraciones, flujo de aire, ruido, temperatura y termografía infrarroja." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: {600:'#16a34a',700:'#15803d'}, azulLogo: '#004AAD' },
+          fontFamily: { sans: ["Inter","system-ui","Segoe UI","Roboto","Arial","sans-serif"] },
+          boxShadow: { glow: "0 0 0 10px rgb(79 70 229 / 12%)" }
+        }
+      }
+    }
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="MYORGANIC – Soluciones de medición y análisis" />
+  <meta property="og:description" content="Comprometidos con la precisión y la calidad. Vibraciones, flujo de aire, ruido, temperatura y termografía." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/img/og-myorgranic.jpg" />
+  <meta property="og:url" content="https://www.tusitio.cl/" />
+
+  <style>
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.is-visible{opacity:1;transform:translateY(0)}
+    .hero-bg{background-size:cover;background-position:center}
+    .carousel{position:relative}
+    .carousel-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth}
+    .carousel-track > img{width:100%;height:auto;object-fit:cover;aspect-ratio:16/9;scroll-snap-align:center}
+    .carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,23,42,.6);color:#fff;border:none;border-radius:999px;width:40px;height:40px;display:grid;place-items:center}
+    .carousel-btn[disabled]{opacity:.4;cursor:not-allowed}
+    .carousel-btn.prev{left:.5rem}
+    .carousel-btn.next{right:.5rem}
+    @media (prefers-reduced-motion:reduce){.reveal{transition:none}}
+  </style>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "MYORGANIC",
+    "url": "https://www.tusitio.cl/",
+    "logo": "https://www.tusitio.cl/img/myorganic-logo.svg",
+    "email": "mailto:myorganiccontrol@gmail.com",
+    "telephone": "+56930782884",
+    "address": {"@type":"PostalAddress","addressLocality":"Quilicura","addressCountry":"CL"}
+  }
+  </script>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+  <!-- HEADER -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-azulLogo text-white">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center gap-4">
+      <a href="#inicio" class="flex items-center gap-3 shrink-0">
+        <img src="myorganic.jpeg" alt="MYORGANIC" class="h-9 w-auto" loading="eager">
+      </a>
+
+      <!-- NAV desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-[15px] md:ml-auto">
+        <a href="#inicio" class="hover:text-brand-700">Inicio</a>
+        <a href="#servicios" class="hover:text-brand-700">Servicios</a>
+        <a href="#historia" class="hover:text-brand-700">Historia</a>
+        <a href="#contacto" class="hover:text-brand-700">Contacto</a>
+        <a href="#medicion" class="hover:text-brand-700">Medición</a>
+        <a href="#equipos" class="hover:text-brand-700">Equipos</a>
+       
+      </nav>
+
+      <!-- NAV móvil -->
+      <button id="btnMenu" class="md:hidden ml-auto p-2 rounded-md hover:bg-slate-100" aria-controls="menuMobile" aria-expanded="false" aria-label="Abrir menú">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="menuMobile" class="hidden md:hidden border-t border-slate-200 bg-azulLogo text-white">
+
+      <nav class="px-4 py-3 grid gap-3 text-[15px] bg-white">
+        <a href="#inicio" class="py-2">Inicio</a>
+        <a href="#servicios" class="py-2">Servicios</a>
+        <a href="#historia" class="py-2">Historia</a>
+        <a href="#contacto" class="py-2">Contacto</a>
+        <a href="#medicion" class="py-2">Medición</a>
+        <a href="#equipos" class="py-2">Equipos</a>
+        <a href="https://wa.me/56930782884" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 text-white px-4 py-2 font-medium hover:bg-brand-700">Escríbenos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="pt-16">
+    <!-- HERO -->
+    <section class="relative hero-bg" style="background-image:url('/img/hero-myorgranic.jpg')">
+      <div class="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/40 to-transparent"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="min-h-[70vh] sm:min-h-[80vh] flex items-center">
+          <div class="reveal max-w-2xl text-white">
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight">COMPROMETIDOS A OFRECER SOLUCIONES DE <span class="text-brand-100">PRECISIÓN</span> Y <span class="text-brand-100">CALIDAD</span></h1>
+            <p class="mt-4 text-white/90 text-lg sm:text-xl">Comprobamos y realizamos análisis técnico para grupos generadores y sus instalaciones.</p>
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <a href="#servicios" class="inline-flex items-center justify-center gap-2 rounded-full bg-white text-slate-900 px-6 py-3 font-semibold hover:bg-slate-100 focus-visible:shadow-glow">Ver servicios</a>
+              <a href="#contacto" class="inline-flex items-center justify-center gap-2 rounded-full bg-black/30 text-white px-6 py-3 font-semibold ring-1 ring-white/20 hover:bg-black/40">Cotizar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-14 sm:py-16 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-3xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Servicios que realizamos</h2>
+          <p class="mt-3 text-slate-600">Mediciones y análisis para asegurar desempeño dentro de rangos normativos y técnicos.</p>
+        </div>
+
+        <div class="mt-8 grid gap-6">
+          <!-- Servicio: Vibraciones -->
+          <article class="reveal rounded-2xl ring-1 ring-slate-200 bg-white p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:gap-8">
+              <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold">Medición y análisis de vibraciones</h3>
+                
+                <div class="mt-4 flex gap-3">
+                  <button class="rounded-full bg-brand-600 text-white px-4 py-2 text-sm font-semibold hover:bg-brand-700" data-open-gallery="vibraciones">Ver galería</button>
+                </div>
+              </div>
+              <div class="md:w-1/2 mt-4 md:mt-0">
+                <div class="carousel" data-gallery="vibraciones">
+                  <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+                  <div class="carousel-track" role="region" aria-label="Vibraciones">
+                    <img src="/vibra1.webp" alt="Medición de vibraciones 1" loading="lazy">
+                    <img src="/vibra2.jpg" alt="Medición de vibraciones 2" loading="lazy">
+                    <img src="/vibra3.jpg" alt="Medición de vibraciones 3" loading="lazy">
+                  </div>
+                  <button class="carousel-btn next" aria-label="Siguiente">›</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio: Flujos de aire -->
+          <article class="reveal rounded-2xl ring-1 ring-slate-200 bg-white p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:gap-8">
+              <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold">Evaluación de flujos de aire</h3>
+               
+                <div class="mt-4 flex gap-3">
+                  <button class="rounded-full bg-brand-600 text-white px-4 py-2 text-sm font-semibold hover:bg-brand-700" data-open-gallery="flujos">Ver galería</button>
+                </div>
+              </div>
+              <div class="md:w-1/2 mt-4 md:mt-0">
+                <div class="carousel" data-gallery="flujos">
+                  <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+                  <div class="carousel-track" role="region" aria-label="Flujos de aire">
+                    <img src="/aire1.webp" alt="Evaluación de flujos 1" loading="lazy">
+                    <img src="/aire2.png" alt="Evaluación de flujos 2" loading="lazy">
+                    <img src="/aire3.jpg" alt="Evaluación de flujos 3" loading="lazy">
+                  </div>
+                  <button class="carousel-btn next" aria-label="Siguiente">›</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio: Ruido -->
+          <article class="reveal rounded-2xl ring-1 ring-slate-200 bg-white p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:gap-8">
+              <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold">Medición de niveles de ruido</h3>
+                
+                <div class="mt-4 flex gap-3">
+                  <button class="rounded-full bg-brand-600 text-white px-4 py-2 text-sm font-semibold hover:bg-brand-700" data-open-gallery="ruido">Ver galería</button>
+                </div>
+              </div>
+              <div class="md:w-1/2 mt-4 md:mt-0">
+                <div class="carousel" data-gallery="ruido">
+                  <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+                  <div class="carousel-track" role="region" aria-label="Niveles de ruido">
+                    <img src="/img/gal/sound-1.jpg" alt="Medición de ruido 1" loading="lazy">
+                    <img src="/img/gal/sound-2.jpg" alt="Medición de ruido 2" loading="lazy">
+                    <img src="/img/gal/sound-3.jpg" alt="Medición de ruido 3" loading="lazy">
+                  </div>
+                  <button class="carousel-btn next" aria-label="Siguiente">›</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio: Temperatura -->
+          <article class="reveal rounded-2xl ring-1 ring-slate-200 bg-white p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:gap-8">
+              <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold">Análisis de temperatura</h3>
+                <p class="mt-2 text-slate-600">Monitoreo térmico puntual y continuo para detectar sobrecalentamientos y pérdidas.</p>
+                <div class="mt-4 flex gap-3">
+                  <button class="rounded-full bg-brand-600 text-white px-4 py-2 text-sm font-semibold hover:bg-brand-700" data-open-gallery="temperatura">Ver galería</button>
+                </div>
+              </div>
+              <div class="md:w-1/2 mt-4 md:mt-0">
+                <div class="carousel" data-gallery="temperatura">
+                  <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+                  <div class="carousel-track" role="region" aria-label="Análisis de temperatura">
+                    <img src="/img/gal/temp-1.jpg" alt="Análisis de temperatura 1" loading="lazy">
+                    <img src="/img/gal/temp-2.jpg" alt="Análisis de temperatura 2" loading="lazy">
+                    <img src="/img/gal/temp-3.jpg" alt="Análisis de temperatura 3" loading="lazy">
+                  </div>
+                  <button class="carousel-btn next" aria-label="Siguiente">›</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Servicio: Termografía -->
+          <article class="reveal rounded-2xl ring-1 ring-slate-200 bg-white p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:gap-8">
+              <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold">Inspecciones con termografía infrarroja</h3>
+                <p class="mt-2 text-slate-600">Detección temprana de puntos calientes en tableros, conexiones y equipos móviles.</p>
+                <div class="mt-4 flex gap-3">
+                  <button class="rounded-full bg-brand-600 text-white px-4 py-2 text-sm font-semibold hover:bg-brand-700" data-open-gallery="termografia">Ver galería</button>
+                </div>
+              </div>
+              <div class="md:w-1/2 mt-4 md:mt-0">
+                <div class="carousel" data-gallery="termografia">
+                  <button class="carousel-btn prev" aria-label="Anterior">‹</button>
+                  <div class="carousel-track" role="region" aria-label="Termografía infrarroja">
+                    <img src="/img/gal/ir-1.jpg" alt="Termografía 1" loading="lazy">
+                    <img src="/img/gal/ir-2.jpg" alt="Termografía 2" loading="lazy">
+                    <img src="/img/gal/ir-3.jpg" alt="Termografía 3" loading="lazy">
+                  </div>
+                  <button class="carousel-btn next" aria-label="Siguiente">›</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIA / METODO -->
+    <section id="historia" class="py-16 bg-gradient-to-b from-white to-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal grid lg:grid-cols-3 gap-8 items-start">
+          <div class="lg:col-span-1">
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Nuestra historia</h2>
+            <p class="mt-3 text-slate-600">Trayectoria en certificación y diagnóstico técnico para la continuidad operacional.</p>
+          </div>
+          <div class="lg:col-span-2 grid md:grid-cols-2 gap-6">
+            <div class="rounded-2xl ring-1 ring-slate-200 p-6 bg-white">
+              <h3 class="text-xl font-bold">Misión</h3>
+              <p class="mt-2 text-slate-700">Evaluar el desempeño operativo de los equipos para asegurar que funcionen dentro de los rangos normativos y técnicos.</p>
+            </div>
+            <div class="rounded-2xl ring-1 ring-slate-200 p-6 bg-white">
+              <h3 class="text-xl font-bold">Visión</h3>
+              <p class="mt-2 text-slate-700">Ser una compañía especializada en la certificación técnica preventiva de equipos móviles industriales.</p>
+            </div>
+            <div class="md:col-span-2 rounded-2xl ring-1 ring-slate-200 p-6 bg-white">
+              <h3 class="text-xl font-bold">Nuestro método</h3>
+              <p class="mt-2 text-slate-700">Permite detectar condiciones de riesgo o falla incipiente, optimizando la seguridad, la eficiencia y la continuidad operacional.</p>
+              <ul class="mt-4 grid sm:grid-cols-3 gap-3 text-sm text-slate-600">
+                <li class="flex items-start gap-2"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Inspección en terreno</li>
+                <li class="flex items-start gap-2"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-amber-500"></span> Instrumentación calibrada</li>
+                <li class="flex items-start gap-2"><span class="mt-1 h-2.5 w-2.5 rounded-full bg-sky-500"></span> Informe con recomendaciones</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA flotante WhatsApp -->
+    <a href="https://wa.me/56930782884" class="fixed bottom-4 right-4 z-40 inline-flex items-center justify-center h-14 w-14 rounded-full bg-emerald-500 text-white shadow-lg hover:scale-105" aria-label="Abrir WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.6-5.99C.144 5.3 5.443 0 12.072 0c3.181 0 6.167 1.24 8.413 3.487a11.79 11.79 0 013.5 8.392c-.003 6.63-5.303 11.93-11.932 11.93a11.95 11.95 0 01-5.642-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.593 5.45.003 9.915-4.458 9.918-9.909.002-5.462-4.415-9.884-9.881-9.887-5.452-.003-9.915 4.458-9.918 9.91a9.86 9.86 0 001.856 5.741l-.999 3.648 3.632-.996zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.173.198-.297.298-.495.099-.198.05-.372-.025-.521-.075-.149-.669-1.611-.916-2.206-.242-.58-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.873.118.571-.085 1.758-.718 2.006-1.412.248-.694.248-1.29.173-1.412z"/></svg>
+    </a>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal text-center max-w-2xl mx-auto">
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Contacto</h2>
+          <p class="mt-3 text-slate-600">Conversemos tu requerimiento y agenda una visita técnica.</p>
+        </div>
+
+        <div class="mt-8 grid lg:grid-cols-2 gap-8">
+          <form class="reveal grid grid-cols-1 gap-4" action="https://formspree.io/f/your-code" method="POST">
+            <label class="grid gap-2">
+              <span class="text-sm font-medium">Nombre</span>
+              <input name="name" required class="rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600" placeholder="Tu nombre" />
+            </label>
+            <label class="grid gap-2">
+              <span class="text-sm font-medium">Email</span>
+              <input name="email" type="email" required class="rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600" placeholder="tucorreo@ejemplo.cl" />
+            </label>
+            <label class="grid gap-2">
+              <span class="text-sm font-medium">Teléfono</span>
+              <input name="phone" class="rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600" placeholder="+56 9 1234 5678" />
+            </label>
+            <label class="grid gap-2">
+              <span class="text-sm font-medium">Mensaje</span>
+              <textarea name="message" required class="rounded-xl border-slate-300 focus:border-brand-600 focus:ring-brand-600 min-h-[160px]" placeholder="¿Qué necesitas medir o diagnosticar?"></textarea>
+            </label>
+            <div class="flex flex-wrap items-center gap-3">
+              <button class="rounded-xl bg-brand-600 text-white px-6 py-3 font-semibold hover:bg-brand-700">Enviar</button>
+              <a href="mailto:myorganiccontrol@gmail.com" class="rounded-xl px-5 py-3 ring-1 ring-slate-300 hover:bg-slate-100">Correo</a>
+              <a href="https://wa.me/56930782884" class="rounded-xl px-5 py-3 ring-1 ring-slate-300 hover:bg-slate-100">WhatsApp</a>
+            </div>
+          </form>
+
+          <div class="reveal grid gap-4">
+            <div class="rounded-2xl ring-1 ring-slate-200 p-4">
+              <span class="block text-sm text-slate-500">Email</span>
+              <a href="mailto:myorganiccontrol@gmail.com" class="text-brand-700 font-medium">myorganiccontrol@gmail.com</a>
+            </div>
+            <div class="rounded-2xl ring-1 ring-slate-200 p-4">
+              <span class="block text-sm text-slate-500">Ubicación</span>
+              Quilicura, Región Metropolitana, Chile
+            </div>
+            <div class="rounded-2xl overflow-hidden ring-1 ring-slate-200">
+              <!-- Google Maps (puedes reemplazar el q= con tu dirección exacta) -->
+              <iframe title="Mapa MYORGANIC" class="w-full aspect-[4/3]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Quilicura%2C%20Chile&output=embed"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-azulLogo text-white py-8">
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div>
+          <a href="#inicio" class="inline-flex items-center gap-2">
+            <img src="/myorganic.jpeg" alt="MYORGANIC" class="h-8 w-auto" loading="lazy"/>
+            <span class="font-extrabold tracking-tight">MYORGANIC</span>
+          </a>
+          <p class="mt-2 text-sm text-[#16a34a]">© <span id="year"></span> MYORGANIC. Todos los derechos reservados.</p>
+
+        </div>
+        <div class="flex flex-wrap md:justify-end gap-4 text-sm">
+          <a href="mailto:myorganiccontrol@gmail.com" class="hover:text-brand-700">myorganiccontrol@gmail.com</a>
+          <span class="text-slate-400">|</span>
+          <span>Quilicura</span>
+          <span class="text-slate-400">|</span>
+          <a href="tel:+56930782884" class="hover:text-brand-700">+56 9 3078 2884</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX / MODAL GALERÍA -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden">
+    <div class="absolute inset-0 bg-black/80"></div>
+    <button id="lbClose" class="absolute top-4 right-4 p-2 rounded-md bg-white/10 ring-1 ring-white/20 text-white">Cerrar ✕</button>
+    <div class="relative h-full w-full grid place-items-center px-4">
+      <div class="max-w-5xl w-full">
+        <div class="relative">
+          <button id="lbPrev" class="carousel-btn prev !static !translate-y-0 absolute left-0 top-1/2 -translate-y-1/2">‹</button>
+          <img id="lbImage" src="" alt="Imagen de la galería" class="w-full h-auto rounded-xl ring-1 ring-white/20"/>
+          <button id="lbNext" class="carousel-btn next !static !translate-y-0 absolute right-0 top-1/2 -translate-y-1/2">›</button>
+        </div>
+        <p id="lbCaption" class="mt-3 text-center text-white/80 text-sm"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const btn = document.getElementById('btnMenu');
+    const menu = document.getElementById('menuMobile');
+    btn?.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      menu.classList.toggle('hidden');
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('is-visible'); })
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Carouseles simples + fullscreen
+    function initCarousel(root){
+      const track = root.querySelector('.carousel-track');
+      const prev = root.querySelector('.carousel-btn.prev');
+      const next = root.querySelector('.carousel-btn.next');
+      const slides = Array.from(track.querySelectorAll('img'));
+      let index = 0;
+      function updateButtons(){
+        prev.disabled = index === 0;
+        next.disabled = index === slides.length - 1;
+      }
+      function go(i){ index = Math.max(0, Math.min(slides.length-1, i)); slides[index].scrollIntoView({behavior:'smooth', inline:'center'}); updateButtons(); }
+      prev.addEventListener('click', ()=>go(index-1));
+      next.addEventListener('click', ()=>go(index+1));
+      track.addEventListener('wheel', (e)=>{ if(Math.abs(e.deltaX)>Math.abs(e.deltaY)) e.preventDefault(); });
+      track.addEventListener('keydown', (e)=>{ if(e.key==='ArrowRight') go(index+1); if(e.key==='ArrowLeft') go(index-1); });
+      slides.forEach((img,i)=> img.addEventListener('click', ()=> openLightbox(root.dataset.gallery, i)));
+      updateButtons();
+    }
+    document.querySelectorAll('.carousel').forEach(initCarousel);
+
+    // Lightbox / fullscreen por galería
+    const galleries = {};
+    document.querySelectorAll('.carousel').forEach(c=>{
+      const name = c.dataset.gallery;
+      galleries[name] = Array.from(c.querySelectorAll('img')).map(img=>({src:img.src, alt:img.alt}));
+    });
+
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImage');
+    const lbCap = document.getElementById('lbCaption');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbClose = document.getElementById('lbClose');
+    let lbState = { gallery:null, index:0 };
+
+    function openLightbox(name, i){
+      lbState.gallery = name; lbState.index = i || 0; renderLB(); lb.classList.remove('hidden');
+    }
+    function closeLightbox(){ lb.classList.add('hidden'); }
+    function renderLB(){
+      const {gallery,index} = lbState; const arr = galleries[gallery]||[]; const item = arr[index];
+      if(!item) return; lbImg.src = item.src; lbImg.alt = item.alt; lbCap.textContent = item.alt || '';
+      lbPrev.disabled = index===0; lbNext.disabled = index===arr.length-1;
+    }
+    lbPrev.addEventListener('click', ()=>{ lbState.index=Math.max(0, lbState.index-1); renderLB(); });
+    lbNext.addEventListener('click', ()=>{ lbState.index=Math.min((galleries[lbState.gallery]||[]).length-1, lbState.index+1); renderLB(); });
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e)=>{ if(e.target===lb) closeLightbox(); });
+    window.addEventListener('keydown', (e)=>{ if(lb.classList.contains('hidden')) return; if(e.key==='Escape') closeLightbox(); if(e.key==='ArrowRight') lbNext.click(); if(e.key==='ArrowLeft') lbPrev.click(); });
+
+    // Botón "Ver galería"
+    document.querySelectorAll('[data-open-gallery]').forEach(btn=>{
+      btn.addEventListener('click', ()=> openLightbox(btn.dataset.openGallery, 0));
+    });
+
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href=a.getAttribute('href'); if(!href || href==='#' || href.length<2) return;
+        const el=document.querySelector(href); if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      })
+    })
+  </script>
+</body>
+</html>
